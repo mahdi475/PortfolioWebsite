@@ -3,7 +3,8 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
-import About from './components/About';
+import Education from './components/Education';
+import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ResumeViewer from './components/ResumeViewer';
@@ -60,13 +61,14 @@ const App: React.FC = () => {
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
       <LanguageContext.Provider value={{ lang, setLang, t: translations[lang] }}>
-        <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <div className="min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
           <Header />
           <main>
             <Hero />
             <Projects />
             <Experience />
-            <About />
+            <Education />
+            <Skills />
             <Contact />
           </main>
           <Footer />

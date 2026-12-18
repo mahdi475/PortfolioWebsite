@@ -7,9 +7,12 @@ export interface TranslationSet {
   toggleMenu: string;
   projects: string;
   experience: string;
-  about: string;
+  education: string;
+  skills: string;
   contact: string;
   email: string;
   phone: string;
+  downloadCv: string;
+  emailMe: string;
   updated: string;
 }

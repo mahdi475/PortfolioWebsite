@@ -4,12 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mahdi Mosavi</title>
-    <meta name="description" content="Mahdi Mosavi, computer engineering student at University West in Sweden. Projects, work experience and CV.">
+    <meta name="description" content="Mahdi Mosavi, computer engineering student at University West in Sweden, looking for a summer internship in 2027. Projects, work experience and CV.">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <meta property="og:type" content="website">
     <meta property="og:title" content="Mahdi Mosavi">
     <meta property="og:description" content="Computer engineering student at University West in Sweden. Projects, work experience and CV.">
     <meta property="og:url" content="https://mahdiportfolio.com/">
     <meta property="og:image" content="https://mahdiportfolio.com/profile-photo.png">
+    <script>
+      // Set dark mode before the page is drawn, so it does not flash white.
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
 </head>
 <body>
     <div id="root"></div>

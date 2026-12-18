@@ -16,14 +16,15 @@ npm run dev
 
 ## Where things are
 
-- `components/` has one file per part of the page (intro, projects, experience, about, contact).
+- `components/` has one file per part of the page (intro, projects, experience, education, skills, contact).
+- `content.ts` has all the longer texts (projects, jobs, education, skills) in English and Swedish.
 - `translations.ts` has the short labels in English and Swedish.
 - `site.ts` has my contact details.
-- `index.css` is all the styling.
+- The styling is Tailwind classes in the components. `index.css` has the font and a few global rules.
 - `public/resume.pdf` is my CV. It is shown at https://mahdiportfolio.com/resume.
 
 ## Contact
 
 - Email: mahdi.mosavi.work@gmail.com
 - GitHub: https://github.com/mahdi475
-- LinkedIn: https://www.linkedin.com/in/mahdi-mosavi-802690229
+- LinkedIn: https://www.linkedin.com/in/mahdi-mosavi-dev/

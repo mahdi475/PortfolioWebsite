@@ -1,6 +1,8 @@
 import React, { useContext } from 'react';
 import { LanguageContext } from '../App';
 import { CONTACT } from '../site';
+import { hero } from '../content';
+import ExternalLink from './ExternalLink';
 
 // Downloads the CV and opens the on-site viewer in a new tab.
 const openCv = (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -16,59 +18,63 @@ const openCv = (event: React.MouseEvent<HTMLAnchorElement>) => {
   window.open('/resume', '_blank', 'noopener,noreferrer');
 };
 
-const button = 'inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-bold transition-colors';
-const primary = `${button} bg-blue-600 text-white hover:bg-blue-700`;
-const secondary = `${button} border border-slate-300 hover:border-blue-400 hover:bg-blue-50 dark:border-slate-700 dark:hover:bg-slate-800`;
+const button =
+  'inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium transition-colors';
+const primary = `${button} bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300`;
+const secondary = `${button} border border-zinc-200 text-zinc-900 hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-900`;
+const textLink =
+  'text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100';
 
 const Hero: React.FC = () => {
-  const { lang } = useContext(LanguageContext);
-  const sv = lang === 'sv';
+  const { lang, t } = useContext(LanguageContext);
 
   return (
-    <section className="px-6 pb-12 pt-12 md:pb-16 md:pt-20">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1fr_auto] md:items-center">
-        <div>
-          <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Mahdi Mosavi</h1>
-
-          <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
-            <p>
-              {sv
-                ? 'Jag läser datateknik på Högskolan Väst och tar examen i juni 2027. I höst är jag utbytesstudent på UC3M i Madrid.'
-                : "I study computer engineering at University West in Sweden and graduate in June 2027. This autumn I'm an exchange student at UC3M in Madrid."}
-            </p>
-            <p>
-              {sv
-                ? 'Jag söker sommarpraktik 2027 eller ett första jobb efter examen. Jag är intresserad av mjukvara, webb, AI och system, och är öppen för jobb både i Sverige och utomlands.'
-                : "I'm looking for a summer internship in 2027 or a first job after I graduate. I'm interested in software, web, AI and systems, and I'm open to jobs both in Sweden and abroad."}
-            </p>
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#projects" className={primary}>
-              {sv ? 'Visa projekt' : 'View projects'}
-            </a>
-            <a href="/resume" onClick={openCv} className={secondary}>
-              {sv ? 'Ladda ner CV' : 'Download CV'}
-            </a>
-            <a href={`mailto:${CONTACT.email}`} className={secondary}>
-              {sv ? 'Mejla mig' : 'Email me'}
-            </a>
-            <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className={secondary}>
-              LinkedIn
-            </a>
-            <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" className={secondary}>
-              GitHub
-            </a>
+    <section id="top" className="px-6 pb-16 pt-16 md:pb-24 md:pt-24">
+      <div className="mx-auto max-w-4xl">
+        <div className="flex items-center gap-5">
+          <img
+            src="/avatar.webp"
+            width={320}
+            height={320}
+            alt="Mahdi Mosavi"
+            className="h-20 w-20 shrink-0 rounded-full object-cover ring-1 ring-zinc-200 dark:ring-zinc-800"
+          />
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Mahdi Mosavi</h1>
+            <p className="mt-1 text-zinc-500 dark:text-zinc-400">{hero.tagline[lang]}</p>
           </div>
         </div>
 
-        <img
-          src="/profile-photo.png"
-          width={870}
-          height={1165}
-          alt="Mahdi Mosavi"
-          className="w-48 rounded-2xl object-cover sm:w-56 md:w-72"
-        />
+        <p className="mt-10 inline-flex items-center gap-2 rounded-full border border-zinc-200 px-3 py-1 text-sm text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
+          <span aria-hidden="true" className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+          </span>
+          {hero.status[lang]}
+        </p>
+
+        <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {hero.paragraphs.map((paragraph) => (
+            <p key={paragraph.en}>{paragraph[lang]}</p>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <a href="/resume" onClick={openCv} className={primary}>
+            {t.downloadCv}
+          </a>
+          <a href={`mailto:${CONTACT.email}`} className={secondary}>
+            {t.emailMe}
+          </a>
+          <span className="flex items-center gap-5 px-1">
+            <ExternalLink href={CONTACT.linkedin} className={textLink}>
+              LinkedIn
+            </ExternalLink>
+            <ExternalLink href={CONTACT.github} className={textLink}>
+              GitHub
+            </ExternalLink>
+          </span>
+        </div>
       </div>
     </section>
   );

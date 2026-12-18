@@ -1,6 +1,6 @@
 import { Language, TranslationSet } from './types';
 
-// Short labels. The longer texts are written in each component, in both languages.
+// Short labels. The longer texts are in content.ts.
 export const translations: Record<Language, TranslationSet> = {
   en: {
     switchLanguage: 'Byt till svenska',
@@ -8,11 +8,14 @@ export const translations: Record<Language, TranslationSet> = {
     toggleMenu: 'Open menu',
     projects: 'Projects',
     experience: 'Experience',
-    about: 'About me',
+    education: 'Education',
+    skills: 'Skills',
     contact: 'Contact',
     email: 'Email',
     phone: 'Phone',
-    updated: 'Updated October 2026.',
+    downloadCv: 'Download CV',
+    emailMe: 'Email me',
+    updated: 'Updated December 2026.',
   },
   sv: {
     switchLanguage: 'Switch to English',
@@ -20,10 +23,13 @@ export const translations: Record<Language, TranslationSet> = {
     toggleMenu: 'Öppna menyn',
     projects: 'Projekt',
     experience: 'Erfarenhet',
-    about: 'Om mig',
+    education: 'Utbildning',
+    skills: 'Kunskaper',
     contact: 'Kontakt',
     email: 'E-post',
     phone: 'Telefon',
-    updated: 'Uppdaterad oktober 2026.',
+    downloadCv: 'Ladda ner CV',
+    emailMe: 'Mejla mig',
+    updated: 'Uppdaterad december 2026.',
   },
 };

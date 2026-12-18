@@ -46,15 +46,15 @@ const ResumeViewer: React.FC = () => {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <header className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4 dark:border-slate-800 dark:bg-slate-900">
-        <a href="/" className="font-display text-sm font-extrabold hover:text-blue-600 dark:hover:text-blue-400">
+    <div className="flex min-h-screen flex-col bg-zinc-100 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+      <header className="flex h-14 items-center justify-between gap-4 border-b border-zinc-200 bg-white px-6 dark:border-zinc-800 dark:bg-zinc-900">
+        <a href="/" className="text-sm font-semibold tracking-tight hover:text-zinc-600 dark:hover:text-zinc-300">
           Mahdi Mosavi
         </a>
         <a
           href={RESUME_PDF_URL}
           download={RESUME_DOWNLOAD_NAME}
-          className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700"
+          className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
         >
           Download PDF
         </a>
@@ -64,7 +64,7 @@ const ResumeViewer: React.FC = () => {
         {error ? (
           <p className="text-center">
             The CV could not be shown here.{' '}
-            <a href={RESUME_PDF_URL} className="font-semibold text-blue-600 dark:text-blue-400">
+            <a href={RESUME_PDF_URL} className="font-medium underline underline-offset-4">
               Open the PDF
             </a>{' '}
             instead.
@@ -73,7 +73,7 @@ const ResumeViewer: React.FC = () => {
           <canvas
             ref={canvasRef}
             aria-label="CV of Mahdi Mosavi"
-            className="h-auto max-h-[calc(100vh-6.5rem)] w-auto max-w-full rounded-lg bg-white shadow"
+            className="h-auto max-h-[calc(100vh-5.5rem)] w-auto max-w-full rounded-md bg-white shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-800"
           />
         )}
       </main>

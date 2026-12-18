@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import ThemeButton from './ThemeButton';
 
 const RESUME_PDF_URL = '/resume.pdf';
 const RESUME_DOWNLOAD_NAME = 'MahdiMosaviResume.pdf';
@@ -51,13 +52,16 @@ const ResumeViewer: React.FC = () => {
         <a href="/" className="text-sm font-semibold tracking-tight hover:text-zinc-600 dark:hover:text-zinc-300">
           Mahdi Mosavi
         </a>
-        <a
-          href={RESUME_PDF_URL}
-          download={RESUME_DOWNLOAD_NAME}
-          className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
-        >
-          Download PDF
-        </a>
+        <div className="flex items-center gap-2">
+          <ThemeButton />
+          <a
+            href={RESUME_PDF_URL}
+            download={RESUME_DOWNLOAD_NAME}
+            className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+          >
+            Download PDF
+          </a>
+        </div>
       </header>
 
       <main className="flex flex-1 items-center justify-center p-4">
@@ -70,10 +74,11 @@ const ResumeViewer: React.FC = () => {
             instead.
           </p>
         ) : (
+          // In dark mode the page is shown inverted (white paper becomes dark gray). The PDF file itself stays white.
           <canvas
             ref={canvasRef}
             aria-label="CV of Mahdi Mosavi"
-            className="h-auto max-h-[calc(100vh-5.5rem)] w-auto max-w-full rounded-md bg-white shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-800"
+            className="h-auto max-h-[calc(100vh-5.5rem)] w-auto max-w-full rounded-md bg-white shadow-sm ring-1 ring-zinc-200 transition-[filter] duration-300 dark:shadow-none dark:ring-zinc-200 dark:[filter:invert(0.9)_hue-rotate(180deg)]"
           />
         )}
       </main>

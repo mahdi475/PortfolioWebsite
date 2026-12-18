@@ -55,7 +55,11 @@ const App: React.FC = () => {
   const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
 
   if (window.location.pathname === '/resume') {
-    return <ResumeViewer />;
+    return (
+      <ThemeContext.Provider value={{ theme, toggleTheme }}>
+        <ResumeViewer />
+      </ThemeContext.Provider>
+    );
   }
 
   return (

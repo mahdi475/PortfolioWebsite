@@ -12,6 +12,7 @@ export interface TranslationSet {
   contact: string;
   email: string;
   phone: string;
+  location: string;
   downloadCv: string;
   emailMe: string;
   updated: string;

@@ -39,7 +39,8 @@ export interface School {
 
 export interface SkillGroup {
   label: Text;
-  items: Text;
+  items?: Text;
+  links?: Link[];
 }
 
 const code = (href: string): Link => ({ label: { en: 'Code', sv: 'Kod' }, href });
@@ -47,21 +48,21 @@ const live = (href: string): Link => ({ label: { en: 'Live site', sv: 'Live' }, 
 
 export const hero = {
   tagline: {
-    en: 'Computer engineering student · Software, AI and systems',
-    sv: 'Datateknikstudent · Mjukvara, AI och system',
+    en: 'Backend & AI developer · Final-year computer engineering student',
+    sv: 'Backend- och AI-utvecklare · Sista året på datateknik',
   },
   status: {
-    en: 'Open to summer internships 2027',
-    sv: 'Söker sommarpraktik 2027',
+    en: 'Open to internships and junior roles',
+    sv: 'Söker praktik och juniorroller',
   },
   paragraphs: [
     {
-      en: "I study computer engineering at University West in Sweden and graduate in June 2027. Until January 2027 I'm an Erasmus+ exchange student at UC3M in Madrid.",
-      sv: 'Jag läser datateknik på Högskolan Väst och tar examen i juni 2027. Fram till januari 2027 är jag Erasmus+-student på UC3M i Madrid.',
+      en: "I'm a final-year computer engineering student at University West in Sweden and graduate in June 2027. Until January 2027 I'm an Erasmus+ exchange student at UC3M in Madrid.",
+      sv: 'Jag går sista året på datateknik på Högskolan Väst och tar examen i juni 2027. Fram till januari 2027 är jag Erasmus+-student på UC3M i Madrid.',
     },
     {
-      en: "I'm looking for a summer internship in 2027 or a first job after I graduate. I'm interested in software, web, AI and systems, and I'm open to jobs both in Sweden and abroad.",
-      sv: 'Jag söker sommarpraktik 2027 eller ett första jobb efter examen. Jag är intresserad av mjukvara, webb, AI och system, och är öppen för jobb både i Sverige och utomlands.',
+      en: "I'm looking for an internship or a junior role in software, AI or IT, in Sweden, the US or remote.",
+      sv: 'Jag söker praktik eller en juniorroll inom mjukvara, AI eller IT, i Sverige, USA eller på distans.',
     },
     {
       en: 'Outside of tech I play football and chess and go to the gym.',
@@ -153,10 +154,10 @@ export const projects: Project[] = [
   {
     id: 'chocolata',
     title: 'Chocolata',
-    year: { en: '2025–2026', sv: '2025–2026' },
+    year: { en: '2026, ongoing', sv: '2026, pågående' },
     summary: {
-      en: 'A marketplace for chocolate with buyers, sellers and admins, built in a startup team of four.',
-      sv: 'En marknadsplats för choklad med köpare, säljare och admins, byggd i ett startup-team på fyra personer.',
+      en: 'A marketplace for chocolate with buyers, sellers and admins, that I’m co-building in a startup team of four.',
+      sv: 'En marknadsplats för choklad med köpare, säljare och admins, som jag är med och bygger i ett startup-team på fyra personer.',
     },
     highlights: [
       {
@@ -180,8 +181,8 @@ export const projects: Project[] = [
     title: 'La Liga Match Predictor',
     year: { en: '2026', sv: '2026' },
     summary: {
-      en: 'Predicts home win, draw or away win in La Liga from both teams’ form over their last 5 matches.',
-      sv: 'Förutsäger hemmavinst, oavgjort eller bortavinst i La Liga utifrån båda lagens form de senaste 5 matcherna.',
+      en: 'Predicts home win, draw or away win in La Liga from both teams’ form over their last 5 matches, using 1,999 matches from 6 seasons.',
+      sv: 'Förutsäger hemmavinst, oavgjort eller bortavinst i La Liga utifrån båda lagens form de senaste 5 matcherna, med 1 999 matcher från 6 säsonger.',
     },
     highlights: [
       {
@@ -189,8 +190,12 @@ export const projects: Project[] = [
         sv: 'Använder bara det som är känt före avspark, för att undvika dataläckage, och delar upp datan efter tid',
       },
       {
-        en: 'A decision tree tuned with 5-fold cross-validation got 45.9% on the test set, against 55% for Bet365’s favourite',
-        sv: 'Ett beslutsträd som justerats med 5-faldig korsvalidering fick 45,9 % rätt på testdatan, mot 55 % för Bet365:s favorit',
+        en: 'The decision tree, tuned with 5-fold cross-validation, got 45.9% on the test set. Always guessing “home win” got 47.6%, and Bet365’s favourite 55%',
+        sv: 'Beslutsträdet, justerat med 5-faldig korsvalidering, fick 45,9 % rätt på testdatan. Att alltid gissa ”hemmavinst” gav 47,6 %, och Bet365:s favorit 55 %',
+      },
+      {
+        en: 'So the simple rule won. The main lesson: a model is only useful if it beats a simple baseline',
+        sv: 'Den enkla regeln vann alltså. Den viktigaste lärdomen: en modell är bara användbar om den slår en enkel baslinje',
       },
     ],
     stack: ['R', 'rpart', 'ggplot2'],
@@ -228,7 +233,7 @@ export const jobs: Job[] = [
     role: { en: 'Freelance Web Developer', sv: 'Frilansande webbutvecklare' },
     company: { en: 'Self-employed', sv: 'Egenföretagare' },
     place: { en: 'Remote', sv: 'På distans' },
-    dates: { en: 'Jan 2025 – Jun 2026', sv: 'jan 2025 – jun 2026' },
+    dates: { en: 'Jan 2026 – Jun 2026', sv: 'jan 2026 – jun 2026' },
     highlights: [
       {
         en: 'Built 3 client websites in a team of two: a restaurant, a taxi company and a football academy',
@@ -250,9 +255,9 @@ export const jobs: Job[] = [
     ],
   },
   {
-    role: { en: 'IT Application Manager', sv: 'IT Application Manager' },
+    role: { en: 'IT Application Manager (part-time)', sv: 'IT Application Manager (deltid)' },
     company: { en: 'Crew 4 You Sweden AB', sv: 'Crew 4 You Sweden AB' },
-    place: { en: 'Sweden', sv: 'Sverige' },
+    place: { en: 'Gothenburg, Sweden', sv: 'Göteborg' },
     dates: { en: 'Mar 2026 – Jul 2026', sv: 'mar 2026 – jul 2026' },
     summary: {
       en: 'Crew 4 You is a staffing agency with more than 1,600 employees.',
@@ -276,7 +281,7 @@ export const jobs: Job[] = [
   {
     role: { en: 'Event Technician (part-time)', sv: 'Eventtekniker (extrajobb)' },
     company: { en: 'ISCEN Möten AB', sv: 'ISCEN Möten AB' },
-    place: { en: 'Sweden', sv: 'Sverige' },
+    place: { en: 'Gothenburg, Sweden', sv: 'Göteborg' },
     dates: { en: 'Jun 2021 – Aug 2026', sv: 'jun 2021 – aug 2026' },
     highlights: [
       {
@@ -292,8 +297,8 @@ export const jobs: Job[] = [
 ];
 
 export const otherWork: Text = {
-  en: 'I have also worked part-time as a youth boxing coach and in elderly care.',
-  sv: 'Jag har också jobbat extra som boxningstränare för ungdomar och inom äldreomsorgen.',
+  en: 'I have also had seasonal jobs in Norway: car detailing at Dal Auto Spa (summer 2025) and home care for elderly residents in Røldal (2024). And I have worked as a youth boxing coach.',
+  sv: 'Jag har också haft säsongsjobb i Norge: bilrekond på Dal Auto Spa (sommaren 2025) och hemtjänst för äldre i Røldal (2024). Dessutom har jag jobbat som boxningstränare för ungdomar.',
 };
 
 export const schools: School[] = [
@@ -301,8 +306,8 @@ export const schools: School[] = [
     name: { en: 'University West', sv: 'Högskolan Väst' },
     place: { en: 'Trollhättan, Sweden', sv: 'Trollhättan' },
     program: {
-      en: 'BSc in Computer Engineering, Programming and Network Technology',
-      sv: 'Datateknik, inriktning programmering och nätverksteknik',
+      en: 'BSc in Computer Engineering, Programming and Network Technology (180 ECTS)',
+      sv: 'Datateknik, inriktning programmering och nätverksteknik (180 hp)',
     },
     dates: { en: 'Sep 2024 – Jun 2027', sv: 'sep 2024 – jun 2027' },
   },
@@ -340,20 +345,31 @@ export const skills: SkillGroup[] = [
     },
   },
   {
-    label: { en: 'Certificate', sv: 'Certifikat' },
-    items: {
-      en: 'Cisco CCNA1: Introduction to Networks',
-      sv: 'Cisco CCNA1: Introduction to Networks',
-    },
+    label: { en: 'Certificates', sv: 'Certifikat' },
+    links: [
+      {
+        label: { en: 'Cisco CCNA: Introduction to Networks (2025)', sv: 'Cisco CCNA: Introduction to Networks (2025)' },
+        href: 'https://www.credly.com/badges/e490d768-107f-4315-a15f-45388e54ff0e',
+      },
+      {
+        label: { en: 'edX Verified Certificate: Impact Leadership (2026)', sv: 'edX Verified Certificate: Impact Leadership (2026)' },
+        href: 'https://courses.edx.org/certificates/528998dff8ec4a039fc6c772d7839be5',
+      },
+    ],
   },
   {
     label: { en: 'Languages', sv: 'Språk' },
     items: {
-      en: 'English (C1), Swedish (native-level), Farsi and Dari (native), Norwegian (B1)',
-      sv: 'Engelska (C1), svenska (modersmålsnivå), farsi och dari (modersmål), norska (B1)',
+      en: 'English (C1), Swedish (native-level), Farsi and Dari (native), Norwegian (B1), Spanish (learning)',
+      sv: 'Engelska (C1), svenska (modersmålsnivå), farsi och dari (modersmål), norska (B1), spanska (lär mig)',
     },
   },
 ];
+
+export const location: Text = {
+  en: 'Gothenburg, Sweden. In Madrid until January 2027.',
+  sv: 'Göteborg. I Madrid till januari 2027.',
+};
 
 export const contactText: Text = {
   en: 'Feel free to get in touch about internships, jobs or projects.',

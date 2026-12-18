@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { LanguageContext } from '../App';
 import { CONTACT } from '../site';
-import { contactText } from '../content';
+import { contactText, location } from '../content';
 import ExternalLink, { linkClass } from './ExternalLink';
 import Section from './Section';
 
@@ -27,6 +27,7 @@ const Contact: React.FC = () => {
     },
     { label: 'LinkedIn', value: <ExternalLink href={CONTACT.linkedin}>{CONTACT.linkedinLabel}</ExternalLink> },
     { label: 'GitHub', value: <ExternalLink href={CONTACT.github}>{CONTACT.githubLabel}</ExternalLink> },
+    { label: t.location, value: <span className="text-zinc-700 dark:text-zinc-300">{location[lang]}</span> },
   ];
 
   return (
